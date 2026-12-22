@@ -1,0 +1,17 @@
+rules_version = '2';
+// Users can only read their own data. Writes go through the backend (Admin SDK bypasses rules).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+    }
+    match /{collection}/{docId} {
+      allow read: if request.auth != null
+        && collection in ['books', 'quizzes', 'attempts']
+        && resource.data.userId == request.auth.uid;
+    }
+    match /userProgress/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
