@@ -4,6 +4,7 @@ import { api } from '../lib/api'
 import { useAuth } from '../context/AuthContext'
 import UploadBook from '../components/UploadBook'
 import CreateQuiz from '../components/CreateQuiz'
+import PlanCard from '../components/PlanCard'
  
 export default function Dashboard() {
   const { user } = useAuth()
@@ -37,6 +38,16 @@ export default function Dashboard() {
     loadBooks()
   }, [loadBooks])
  
+  const revise = async (bookId) => {
+    setError('')
+    try {
+      const res = await api.post('/quizzes/revision', { bookId, count: 10 })
+      navigate(`/quiz/${res.data.quiz.id}`)
+    } catch (err) {
+      setError(err.response?.data?.message || 'Could not make a revision quiz')
+    }
+  }
+
   return (
     <section>
       <h1>Hi {user.displayName || 'there'} 👋</h1>
@@ -53,12 +64,18 @@ export default function Dashboard() {
               {books.map((book) => (
                 <li key={book.id}>
                   <strong>{book.title}</strong>
-                  <span className="muted">{book.pageCount} pages</span>
+                  <span className="muted">
+                    {book.pageCount} pages · <Link to={`/tutor/${book.id}`}>Ask the book</Link> ·{' '}
+                    <button type="button" className="link-button" onClick={() => revise(book.id)}>
+                      Revise mistakes
+                    </button>
+                  </span>
                 </li>
               ))}
             </ul>
           )}
         </div>
+        <PlanCard reloadKey={books.length} />
         <div className="card">
           <h2>Make a quiz</h2>
           <CreateQuiz books={books} onCreated={(quiz) => navigate(`/quiz/${quiz.id}`)} />

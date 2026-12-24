@@ -8,6 +8,8 @@ import Dashboard from './pages/Dashboard'
 import QuizPage from './pages/QuizPage'
 import ResultsPage from './pages/ResultsPage'
 import SetupNotice from './pages/SetupNotice'
+import TutorPage from './pages/TutorPage'
+import PricingPage from './pages/PricingPage'
  
 export default function App() {
   if (!isFirebaseConfigured) {
@@ -46,6 +48,22 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <ResultsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tutor/:bookId"
+              element={
+                <ProtectedRoute>
+                  <TutorPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/pricing"
+              element={
+                <ProtectedRoute>
+                  <PricingPage />
                 </ProtectedRoute>
               }
             />

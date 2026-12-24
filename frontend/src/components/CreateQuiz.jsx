@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { api } from '../lib/api'
+import ErrorText from './ErrorText'
 
 export default function CreateQuiz({ books, onCreated }) {
   const [bookId, setBookId] = useState('')
@@ -82,7 +83,7 @@ export default function CreateQuiz({ books, onCreated }) {
 
       <button disabled={busy}>{busy ? 'Writing your questions…' : 'Make quiz'}</button>
       {busy && <p className="muted small">This can take up to a minute.</p>}
-      {error && <p className="error">{error}</p>}
+      <ErrorText message={error} />
     </form>
   )
 }

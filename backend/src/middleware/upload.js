@@ -3,7 +3,7 @@ const path = require("path");
 const multer = require("multer");
 
 const UPLOAD_ROOT = path.join(__dirname, "..", "..", "uploads");
-const MAX_MB = 25;
+const MAX_MB = 30;
 
 const storage = multer.diskStorage({
   destination(req, file, cb) {
